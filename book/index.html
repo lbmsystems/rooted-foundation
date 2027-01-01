@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- No analytics on this page: the address holds a family's private link. -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pick a Tour Time | RootEd Foundation</title>
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="Pick a time to tour RootEd." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://rooted-foundation.org/book/" />
+  <meta property="og:title" content="Pick a Tour Time | RootEd Foundation" />
+  <meta property="og:image" content="https://rooted-foundation.org/assets/og/home.jpg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=19" />
+  </head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="RootEd Foundation home"><img src="/assets/foundation.png" alt="RootEd Foundation" /></a>
+    <a class="back-link" href="/">← Back to main site</a>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <h1 id="title">Pick a tour time</h1>
+      <p class="lede" id="lede">Tours take about 30 minutes. You’re welcome to bring your child along.</p>
+    </section>
+    <section class="card" aria-labelledby="title">
+      <p id="loading" class="hint" aria-live="polite">Loading…</p>
+      <form id="book-form" novalidate hidden>
+        <p id="current" class="hint" style="margin:0 0 24px" hidden></p>
+        <fieldset>
+          <legend>Which location would you like to visit?</legend>
+          <label class="sr-only" for="location">Location</label>
+          <select id="location">
+            <option value="">Choose a location</option>
+            <option value="RootEd School House (5700 Colfax)">RootEd School House · birth to 12</option>
+            <option value="Microschool &amp; Project Center (4700 King)">Microschool &amp; Project Center · ages 13 and up</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Pick a tour time</legend>
+          <div class="slot-days-wrap">
+            <button type="button" class="day-nav" id="days-prev" aria-label="Earlier dates">&#8249;</button>
+            <div id="slot-days" class="slot-days" role="group" aria-label="Tour dates"></div>
+            <button type="button" class="day-nav" id="days-next" aria-label="Later dates">&#8250;</button>
+          </div>
+          <div id="slot-times" class="slot-times" role="group" aria-label="Tour times"></div>
+          <p id="slot-status" class="hint" aria-live="polite"></p>
+        </fieldset>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="submit-btn">Book my visit</button>
+      </form>
+      <div id="message" class="success" hidden tabindex="-1">
+        <h2 id="message-title"></h2>
+        <p id="message-body"></p>
+        <a class="btn-secondary" id="message-link" href="/">Back to RootEd</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>RootEd Foundation · Rooted in community. Rising in possibility.</p></footer>
+  <script src="/config.js?v=15"></script>
+  <script src="/book/app.js?v=1"></script>
+</body>
+</html>
