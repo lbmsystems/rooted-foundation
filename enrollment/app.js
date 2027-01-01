@@ -84,13 +84,13 @@
       if (!res.ok) throw new Error(res.error || "server");
       document.getElementById("success-body").textContent = DEMO
         ? "This was a preview, so nothing was sent."
-        : "We have your application for " + (p.childNickname || p.childName) + ". We'll review it and may invite you to a short family conversation. Then we'll follow up by email with a decision or a waitlist update.";
+        : "We have your application for " + (p.childNickname || p.childName) + ". We’ll review it and may invite you to a short family conversation. Then we’ll follow up by email with a decision or a waitlist update.";
       form.hidden = true;
       success.hidden = false;
       success.focus();
       success.scrollIntoView({ block: "center" });
     }).catch(function () {
-      fail("Your application didn't go through. Your answers are still here, so please try again, or email admin@roottorisemicroschool.com.");
+      fail("Your application didn’t go through. Your answers are still here, so please try again, or email admin@roottorisemicroschool.com.");
       button.disabled = false;
       button.textContent = label;
     });
