@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- No analytics on this page: it collects children's information. -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enrollment Application | RootEd Foundation</title>
+  <meta name="description" content="Apply to RootEd School House or Root to Rise Microschool &amp; Project Center in Alexandria, VA." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://rooted-foundation.org/enrollment/" />
+  <meta property="og:title" content="Enrollment Application | RootEd Foundation" />
+  <meta property="og:image" content="https://rooted-foundation.org/assets/og/home.jpg" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=19" />
+  <style>
+    .stack { display: grid; }
+    .group { margin-bottom: 18px; }
+    .group.invalid, label.check.invalid { outline: 2px solid #c9573a; outline-offset: 6px; border-radius: 6px; }
+    .second { margin: 0 0 16px; }
+    .second summary { cursor: pointer; font-weight: 500; font-size: 14px; padding: 8px 0; margin-bottom: 8px; }
+    .row.two { align-items: end; }
+    .hp { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="RootEd Foundation home"><img src="/assets/foundation.png" alt="RootEd Foundation" /></a>
+    <a class="back-link" href="/">← Back to main site</a>
+  </header>
+  <main class="layout">
+    <section class="intro">
+      <h1 id="form-title">Enrollment application</h1>
+      <p class="lede">One application per child. It takes about 10 to 15 minutes, and there’s no fee.</p>
+    </section>
+    <section class="card" aria-labelledby="form-title">
+      <form id="enroll-form" novalidate>
+        <fieldset>
+          <legend>About your child</legend>
+          <div class="row two">
+            <label><span>Child’s full legal name</span><input name="childName" required /></label>
+            <label><span>Name your child goes by <span class="optional">Optional</span></span><input name="childNickname" /></label>
+          </div>
+          <div class="row two">
+            <label><span>Date of birth</span><input name="birthday" type="date" required /></label>
+            <label><span>Home language(s) <span class="optional">Optional</span></span><input name="homeLanguages" /></label>
+          </div>
+          <label><span>Current school, program or care setting <span class="optional">Optional</span></span><input name="currentSchool" /></label>
+          <label><span>Siblings applying or already enrolled <span class="optional">Optional</span></span><input name="siblings" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Which learning home are you applying to?</legend>
+          <label class="sr-only" for="location">Learning home</label>
+          <select id="location" name="location" required>
+            <option value="">Choose one</option>
+            <option value="RootEd School House (5700 Colfax)">RootEd School House · birth to 12</option>
+            <option value="Microschool &amp; Project Center (4700 King)">Root to Rise Microschool &amp; Project Center · 13 and up</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Schedule</legend>
+          <label><span>Preferred start date</span><input name="startDate" type="date" required /></label>
+          <div class="group" role="group" aria-labelledby="daysNeeded-l" data-group="daysNeeded" data-required>
+            <p class="sublabel" id="daysNeeded-l">Days needed</p>
+            <div class="chips"><label class="check"><input type="radio" name="daysNeeded" value="Full week" /> <span>Full week</span></label><label class="check"><input type="radio" name="daysNeeded" value="Part week" /> <span>Part week</span></label></div>
+          </div>
+          <div class="reveal" id="which-days" hidden><label><span>Which days? <span class="optional">Optional</span></span><input name="whichDays" /></label></div>
+          <div id="project-days" hidden><div class="group" role="group" aria-labelledby="projectDays-l" data-group="projectDays">
+            <p class="sublabel" id="projectDays-l">Is your child interested in part-time Project Center days (1–2 a week) if they’re ready? <span class="optional">Optional</span></p>
+            <div class="chips"><label class="check"><input type="radio" name="projectDays" value="Yes" /> <span>Yes</span></label><label class="check"><input type="radio" name="projectDays" value="No" /> <span>No</span></label><label class="check"><input type="radio" name="projectDays" value="Not sure" /> <span>Not sure</span></label></div>
+          </div></div>
+        </fieldset>
+        <fieldset>
+          <legend>About your family</legend>
+          <div class="row two">
+            <label><span>Parent/guardian name</span><input name="g1Name" required autocomplete="name" /></label>
+            <label><span>Relationship to child</span><input name="g1Relationship" required /></label>
+          </div>
+          <div class="row two">
+            <label><span>Phone</span><input name="g1Phone" type="tel" required autocomplete="tel" placeholder="(703) 555-0123" /></label>
+            <label><span>Email</span><input name="g1Email" type="email" required autocomplete="email" /></label>
+          </div>
+          <label><span>Home address</span><input name="address" required autocomplete="street-address" /></label>
+          <details class="second"><summary>Add another parent or guardian</summary>
+          <div class="row two">
+            <label><span>Name <span class="optional">Optional</span></span><input name="g2Name" /></label>
+            <label><span>Relationship to child <span class="optional">Optional</span></span><input name="g2Relationship" /></label>
+          </div>
+          <div class="row two">
+            <label><span>Phone <span class="optional">Optional</span></span><input name="g2Phone" type="tel" /></label>
+            <label><span>Email <span class="optional">Optional</span></span><input name="g2Email" type="email" /></label>
+          </div>
+          </details>
+          <div class="group" role="group" aria-labelledby="contactBy-l" data-group="contactBy">
+            <p class="sublabel" id="contactBy-l">Preferred way to hear from us <span class="optional">Optional</span></p>
+            <div class="chips"><label class="check"><input type="checkbox" name="contactBy" value="Email" /> <span>Email</span></label><label class="check"><input type="checkbox" name="contactBy" value="Text" /> <span>Text</span></label><label class="check"><input type="checkbox" name="contactBy" value="Phone" /> <span>Phone</span></label></div>
+          </div>
+          <div class="row two">
+            <label><span>Language you’d like us to use <span class="optional">Optional</span></span><input name="commLanguage" /></label>
+            <label><span>How did you hear about RootEd? <span class="optional">Optional</span></span><input name="heardAbout" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Your child as a learner</legend>
+          <p class="hint top">A few sentences is plenty.</p>
+          <label><span>Tell us a little about your child. What lights them up? <span class="optional">Optional</span></span><textarea name="aboutChild" rows="3" maxlength="3000"></textarea></label>
+          <label><span>What are you hoping RootEd can be for your child and family? <span class="optional">Optional</span></span><textarea name="hopes" rows="3" maxlength="3000"></textarea></label>
+          <div class="group" role="group" aria-labelledby="learningSupport-l" data-group="learningSupport">
+            <p class="sublabel" id="learningSupport-l">Does your child have an IEP, 504 plan, evaluation or other learning support? <span class="optional">Optional</span></p><p class="hint top">You don’t need to send documents now.</p>
+            <div class="chips"><label class="check"><input type="radio" name="learningSupport" value="Yes" /> <span>Yes</span></label><label class="check"><input type="radio" name="learningSupport" value="No" /> <span>No</span></label><label class="check"><input type="radio" name="learningSupport" value="Not sure" /> <span>Not sure</span></label></div>
+          </div>
+          <label><span>Is there anything else you want us to know before we meet? <span class="optional">Optional</span></span><textarea name="anythingElse" rows="3" maxlength="3000"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>Tuition and support</legend>
+          <div class="group" role="group" aria-labelledby="tuition-l" data-group="tuition" data-required>
+            <p class="sublabel" id="tuition-l">How do you plan to cover tuition? Check all that apply.</p>
+            <div class="stack"><label class="check"><input type="checkbox" name="tuition" value="Self-pay" /> <span>I plan to self-pay ($400 minimum a week)</span></label><label class="check"><input type="checkbox" name="tuition" value="Child care subsidy" /> <span>I receive or plan to apply for county or state child care subsidy</span></label><label class="check"><input type="checkbox" name="tuition" value="RootEd scholarship" /> <span>I’d like to apply for a RootEd scholarship</span></label><label class="check"><input type="checkbox" name="tuition" value="Not sure yet" /> <span>I’m not sure yet and want to talk it through</span></label></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Sign</legend>
+          <label class="check"><input type="checkbox" name="accurate" required /> <span>The information I’ve shared is accurate to the best of my knowledge.</span></label>
+          <label class="check"><input type="checkbox" name="understands" required /> <span>I understand that applying does not guarantee a spot, and that RootEd may contact me for a family conversation.</span></label>
+          <label><span>Type your full name as your signature</span><input name="signedBy" required /></label>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn-primary" id="submit-btn">Submit application</button>
+      </form>
+      <div id="success" class="success" hidden tabindex="-1">
+        <h2>Thank you!</h2>
+        <p id="success-body"></p>
+        <a class="btn-secondary" href="/">Back to RootEd</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>RootEd Foundation · Rooted in community. Rising in possibility.</p></footer>
+  <script src="/config.js?v=15"></script>
+  <script src="/enrollment/app.js?v=2"></script>
+</body>
+</html>

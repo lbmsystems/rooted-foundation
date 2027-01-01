@@ -5,6 +5,7 @@ The one website for RootEd Foundation and both Root to Rise locations. Hosted on
 ```
 /                 home: the RootEd Foundation site (from the lbm.systems/rooted-draft design), both programs on one page
 /visit            schedule a tour or request info  -> creates a Lead + Student in Airtable
+/enrollment       application after a tour (add ?demo to preview) -> creates an Application in Airtable
 /register         family registration after acceptance (private link + child's birthday)
 ```
 
